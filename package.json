@@ -1,0 +1,10 @@
+{
+  "name": "avesol-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173",
+    "build": "python3 - <<'PY'\nfrom pathlib import Path\nrequired = [Path('index.html'), Path('src/principal.js'), Path('src/datos.js'), Path('src/estilos.css'), Path('public/isotipo-avesol.svg')]\nmissing = [str(path) for path in required if not path.exists()]\nif missing:\n    raise SystemExit('Faltan archivos: '+', '.join(missing))\nprint('Verificación estática completada')\nPY"
+  }
+}
